@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080b09">
+<meta name="description" content="MY TRANSFORM — your 90-day fitness companion.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<title>MY TRANSFORM</title>
+<style>
+:root{--bg:#080b09;--panel:#111713;--panel2:#172019;--line:#26332a;--green:#a5ff36;--muted:#9aa79c;--white:#f3f8f2;--red:#ff6b6b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--white);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:88px}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;padding:20px 16px 30px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}.brand{font-weight:900;letter-spacing:1.7px;font-size:18px}.brand span{color:var(--green)}.tag{font-size:11px;color:var(--green);border:1px solid #496b28;padding:5px 9px;border-radius:20px;letter-spacing:1px}
+h1{font-size:28px;line-height:1.15;margin:5px 0 8px}h2{font-size:18px;margin:0 0 13px}h3{font-size:15px;margin:0 0 7px}.muted{color:var(--muted)}.small{font-size:12px}.hero{background:linear-gradient(135deg,#1b2a16,#101811 65%);border:1px solid #354c2c;border-radius:22px;padding:20px;margin-bottom:15px}
+.hero-top{display:flex;justify-content:space-between;gap:12px}.hero-num{font-size:36px;font-weight:900;color:var(--green);letter-spacing:-1px}.hero-num small{font-size:14px;color:var(--muted);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;margin:14px 0}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px}.metric{font-size:25px;font-weight:850;margin:3px 0}.metric em{font-size:12px;font-style:normal;color:var(--muted);font-weight:500}.accent{color:var(--green)}
+.progress{height:8px;background:#29332b;border-radius:20px;overflow:hidden;margin:9px 0 5px}.progress>i{display:block;height:100%;background:var(--green);border-radius:20px;width:0}
+.section{margin-top:22px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px}.btn{border:0;background:var(--green);color:#10150c;font-weight:800;padding:11px 14px;border-radius:12px}.btn.secondary{background:#202b22;color:var(--white);border:1px solid var(--line)}.btn.smallbtn{padding:7px 10px;font-size:12px}
+.tabs{position:fixed;z-index:5;bottom:0;left:0;right:0;background:#0c110dF2;border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 5px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(14px)}
+.tabs button{flex:1;max-width:115px;background:none;border:0;color:var(--muted);font-size:11px;padding:5px 2px}.tabs button b{display:block;font-size:19px;margin-bottom:2px}.tabs button.active{color:var(--green)}
+.view{display:none}.view.active{display:block}
+.item{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.item:last-child{border:0}.item input[type=checkbox]{accent-color:var(--green);width:19px;height:19px}.item .desc{flex:1}.item strong{display:block}.item.done strong{text-decoration:line-through;color:var(--muted)}
+input,select{background:#0b100c;color:var(--white);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%;min-width:0}label{display:block;color:var(--muted);font-size:12px;margin:10px 0 5px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.foodrow{display:grid;grid-template-columns:1fr 76px 76px 30px;gap:7px;align-items:center;margin:8px 0}.foodrow input{padding:9px}.foodrow button{background:none;border:0;color:var(--red);font-size:20px}
+.pill{display:inline-block;padding:4px 8px;border-radius:20px;background:#24321d;color:var(--green);font-size:11px}.notice{padding:12px;border-radius:12px;background:#1a211b;border:1px solid var(--line);color:var(--muted);font-size:12px;margin-top:12px}
+canvas{width:100%;height:190px;background:#0b100c;border-radius:12px}.daygrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}.day{background:#1a241b;border:1px solid var(--line);border-radius:9px;text-align:center;padding:9px 2px;font-size:11px;color:var(--muted)}.day.done{background:#263d1c;color:var(--green);border-color:#527b31}
+.empty{color:var(--muted);text-align:center;padding:18px}.footer{text-align:center;color:#68766b;font-size:11px;margin-top:25px}
+@media(min-width:600px){.app{padding-top:28px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand">MY <span>TRANSFORM</span></div><div class="tag">90 DAY CHALLENGE</div></header>
+
+<section id="dashboard" class="view active">
+  <div class="hero">
+    <div class="hero-top"><div><div class="small muted">YOUR TRANSFORMATION</div><h1>Stronger every day.</h1><div class="muted small">Small steps. Consistent results.</div></div><div class="pill" id="dayPill">DAY 1 / 90</div></div>
+    <div style="margin-top:18px"><div class="small muted">CURRENT WEIGHT</div><div class="hero-num" id="currentWeight">109.0 <small>kg</small></div><div class="progress"><i id="weightProgress"></i></div><div class="row small muted"><span>Start 109 kg</span><span>Target 99 kg</span></div></div>
+  </div>
+  <div class="grid">
+    <div class="card"><div class="small muted">CALORIES</div><div class="metric"><span id="calNow">0</span><em> / 2,000 kcal</em></div><div class="progress"><i id="calBar"></i></div><div class="small muted" id="calLeft">2,000 remaining</div></div>
+    <div class="card"><div class="small muted">PROTEIN</div><div class="metric"><span id="proteinNow">0</span><em> / 140 g</em></div><div class="progress"><i id="proteinBar"></i></div><div class="small muted" id="proteinLeft">140 g remaining</div></div>
+    <div class="card"><div class="small muted">WATER</div><div class="metric"><span id="waterNow">0</span><em> / 8 glasses</em></div><div class="row"><button class="btn smallbtn" onclick="addWater(-1)">−</button><button class="btn smallbtn" onclick="addWater(1)">+ 1 glass</button></div></div>
+    <div class="card"><div class="small muted">WORKOUT</div><div class="metric"><span id="workoutDone">0</span><em> / 8 tasks</em></div><div class="progress"><i id="workBar"></i></div><div class="small muted">Today's checklist</div></div>
+  </div>
+  <div class="section card"><div class="row"><h2>Today's focus</h2><span class="pill" id="todayPlan">Full Body A</span></div><p class="muted small">Log your meals and complete your planned workout. Your data stays saved on this device.</p><button class="btn" onclick="showTab('workout')">Open workout →</button></div>
+  <div class="section card"><div class="row"><h2>90-day journey</h2><strong class="accent" id="daysDone">0 / 90 days</strong></div><div class="daygrid" id="dayGrid"></div></div>
+</section>
+
+<section id="workout" class="view">
+  <h1>Workout plan</h1><p class="muted">Beginner-friendly. Use light weights and focus on technique.</p>
+  <div class="card"><div class="row"><h2 id="workTitle">Monday · Full Body A</h2><span class="pill">Night gym</span></div><div id="workList"></div><div class="notice">Rest 60–120 seconds between sets. Ask a gym trainer to show machine setup and safe form. Stop if you feel sharp pain, dizziness or chest discomfort.</div></div>
+  <div class="section card"><h2>Weekly schedule</h2><div id="weeklyPlan"></div></div>
+</section>
+
+<section id="diet" class="view">
+  <h1>Food & nutrition</h1><p class="muted">Targets are estimates; log actual portions and cooking oil.</p>
+  <div class="grid">
+    <div class="card"><div class="small muted">TODAY'S CALORIES</div><div class="metric"><span id="dietCal">0</span><em> kcal</em></div></div>
+    <div class="card"><div class="small muted">TODAY'S PROTEIN</div><div class="metric"><span id="dietProtein">0</span><em> g</em></div></div>
+  </div>
+  <div class="card"><h2>Suggested daily meal structure</h2>
+    <div class="item"><div class="desc"><strong>Breakfast · 8:00 AM</strong><span class="muted small">Eggs + idli + sambar</span></div></div>
+    <div class="item"><div class="desc"><strong>Lunch · 1:00 PM</strong><span class="muted small">Chicken + rice + vegetables + curd</span></div></div>
+    <div class="item"><div class="desc"><strong>Snack · 5:00 PM</strong><span class="muted small">Guava + milk + almonds</span></div></div>
+    <div class="item"><div class="desc"><strong>Pre-workout · 7:00 PM</strong><span class="muted small">Banana if hungry</span></div></div>
+    <div class="item"><div class="desc"><strong>Post-workout · 9:00 PM</strong><span class="muted small">Chicken + chapathi + vegetables</span></div></div>
+  </div>
+  <div class="section card"><div class="row"><h2>Log a food</h2><span class="pill">Today</span></div>
+    <label>Meal / food name</label><input id="foodName" placeholder="e.g. 2 eggs, chicken breast">
+    <div class="formgrid"><div><label>Calories (kcal)</label><input id="foodCal" type="number" min="0" placeholder="e.g. 150"></div><div><label>Protein (g)</label><input id="foodProtein" type="number" min="0" step="0.1" placeholder="e.g. 13"></div></div>
+    <label>Meal</label><select id="foodMeal"><option>Breakfast</option><option>Lunch</option><option>Snack</option><option>Pre-workout</option><option>Dinner</option></select>
+    <button class="btn" style="width:100%;margin-top:12px" onclick="addFood()">+ Add food</button>
+    <div id="foodLog" class="section"></div>
+  </div>
+  <div class="notice">Nutrition note: the 2,000 kcal and 140 g protein goals are initial estimates, not medical prescriptions. Adjust based on your weekly weight trend, energy and professional advice if needed.</div>
+</section>
+
+<section id="progress" class="view">
+  <h1>Your progress</h1><p class="muted">Record morning weight under similar conditions once or twice weekly.</p>
+  <div class="card"><div class="row"><h2>Weight tracker</h2><span class="pill">Goal 99 kg</span></div><div class="formgrid"><div><label>Weight (kg)</label><input id="weightInput" type="number" step="0.1" min="1" placeholder="e.g. 108.5"></div><div><label>Date</label><input id="weightDate" type="date"></div></div><button class="btn" style="width:100%;margin-top:12px" onclick="addWeight()">Save weight</button><div style="margin-top:15px"><canvas id="weightChart" width="650" height="220"></canvas></div><div id="weightHistory"></div></div>
+  <div class="section card"><h2>90-day challenge</h2><div class="row"><span class="muted">Days completed</span><strong class="accent" id="progressDays">0 / 90</strong></div><div class="progress"><i id="challengeBar"></i></div><p class="small muted">Complete today's workout or mark a recovery activity to keep your streak honest. Rest days count as planned recovery.</p><button class="btn secondary" onclick="completeDay()">Mark today complete</button></div>
+  <div class="section card"><h2>Your profile</h2><div class="formgrid"><div><label>Starting weight (kg)</label><input id="startWeight" type="number" value="109"></div><div><label>Target weight (kg)</label><input id="targetWeight" type="number" value="99"></div><div><label>Daily calorie goal</label><input id="calGoal" type="number" value="2000"></div><div><label>Daily protein goal (g)</label><input id="proteinGoal" type="number" value="140"></div></div><button class="btn secondary" style="width:100%;margin-top:12px" onclick="saveProfile()">Save targets</button></div>
+</section>
+<div class="footer">MY TRANSFORM · Your journey, your pace.</div>
+</div>
+
+<nav class="tabs">
+<button class="active" data-tab="dashboard" onclick="showTab('dashboard')"><b>⌂</b>Home</button>
+<button data-tab="workout" onclick="showTab('workout')"><b>▣</b>Workout</button>
+<button data-tab="diet" onclick="showTab('diet')"><b>＋</b>Diet</button>
+<button data-tab="progress" onclick="showTab('progress')"><b>↗</b>Progress</button>
+</nav>
+<script>
+const KEY='myTransformDataV1';
+const today=()=>new Date().toISOString().slice(0,10);
+const defaultState={profile:{start:109,target:99,calGoal:2000,proteinGoal:140},weights:[{date:today(),weight:109}],foods:{},water:{},workouts:{},completedDays:[],startDate:today()};
+let state;
+try{state=JSON.parse(localStorage.getItem(KEY))||defaultState}catch(e){state=defaultState}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function dayData(){let d=today();return state.foods[d]||(state.foods[d]=[])}
+function sums(){let a=dayData();return {cal:a.reduce((s,x)=>s+x.cal,0),protein:a.reduce((s,x)=>s+x.protein,0)}}
+const schedule=[
+['Monday','Full Body A',['Treadmill warm-up · 5–8 min','Chest press · 2 × 10–12','Lat pulldown · 2 × 10–12','Leg press · 2 × 10–12','Seated cable row · 2 × 10–12','Shoulder press · 2 × 10','Cool-down · 5 min']],
+['Tuesday','Cardio + Core',['Comfortable walk · 15–20 min','Dead bug · 2 × 10','Bird dog · 2 × 10','Gentle stretching · 5 min']],
+['Wednesday','Full Body B',['Warm-up walk · 5–8 min','Leg curl · 2 × 12','Incline chest press · 2 × 10','Lat pulldown · 2 × 12','Leg extension · 2 × 12','Biceps curl · 2 × 12','Triceps pushdown · 2 × 12']],
+['Thursday','Cardio + Mobility',['Easy walk · 20–25 min','Stationary cycling · 5–10 min if comfortable','Mobility and stretching · 5 min']],
+['Friday','Full Body A',['Treadmill warm-up · 5–8 min','Chest press · 2 × 10–12','Lat pulldown · 2 × 10–12','Leg press · 2 × 10–12','Seated cable row · 2 × 10–12','Shoulder press · 2 × 10','Cool-down · 5 min']],
+['Saturday','Light Cardio + Core',['Comfortable walk · 20–30 min','Dead bug · 2 × 10','Bird dog · 2 × 10','Stretching · 5 min']],
+['Sunday','Active Recovery',['Easy walk · 15–20 min','Gentle cycling · 10 min if comfortable','Stretching / mobility · 10 min']]
+];
+function plan(){let d=new Date().getDay();return schedule[(d+6)%7]}
+function showTab(t){document.querySelectorAll('.view').forEach(x=>x.classList.remove('active'));document.getElementById(t).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));if(t==='progress')drawChart();window.scrollTo(0,0)}
+function addWater(n){let d=today();state.water[d]=Math.max(0,Math.min(20,(state.water[d]||0)+n));save()}
+function addFood(){let name=document.getElementById('foodName').value.trim(),cal=Number(document.getElementById('foodCal').value),protein=Number(document.getElementById('foodProtein').value),meal=document.getElementById('foodMeal').value;if(!name||cal<0||protein<0||!Number.isFinite(cal)||!Number.isFinite(protein)){alert('Enter food name, calories and protein.');return}dayData().push({name,cal,protein,meal,id:Date.now()});document.getElementById('foodName').value='';document.getElementById('foodCal').value='';document.getElementById('foodProtein').value='';save()}
+function removeFood(id){state.foods[today()]=dayData().filter(x=>x.id!==id);save()}
+function workoutKey(){return today()}
+function toggleWorkout(i){let k=workoutKey();state.workouts[k]=state.workouts[k]||[];state.workouts[k][i]=!state.workouts[k][i];save()}
+function completeDay(){if(!state.completedDays.includes(today()))state.completedDays.push(today());save()}
+function addWeight(){let w=Number(document.getElementById('weightInput').value),date=document.getElementById('weightDate').value||today();if(!(w>0)){alert('Enter a valid weight.');return}state.weights=state.weights.filter(x=>x.date!==date);state.weights.push({date,weight:w});state.weights.sort((a,b)=>a.date.localeCompare(b.date));document.getElementById('weightInput').value='';save()}
+function saveProfile(){state.profile={start:Number(document.getElementById('startWeight').value)||109,target:Number(document.getElementById('targetWeight').value)||99,calGoal:Number(document.getElementById('calGoal').value)||2000,proteinGoal:Number(document.getElementById('proteinGoal').value)||140};save();alert('Targets saved.')}
+function render(){
+let p=state.profile,s=sums(),last=state.weights[state.weights.length-1]?.weight??p.start,calPct=Math.min(100,s.cal/p.calGoal*100),proPct=Math.min(100,s.protein/p.proteinGoal*100),wk=state.workouts[today()]||[],pd=plan(),start=new Date(state.startDate+'T00:00:00'),days=Math.max(1,Math.min(90,Math.floor((new Date(today()+'T00:00:00')-start)/86400000)+1));
+document.getElementById('currentWeight').innerHTML=last.toFixed(1)+' <small>kg</small>';document.getElementById('weightProgress').style.width=Math.max(0,Math.min(100,(p.start-last)/(p.start-p.target)*100))+'%';
+document.getElementById('calNow').textContent=Math.round(s.cal);document.getElementById('proteinNow').textContent=Math.round(s.protein);document.getElementById('calBar').style.width=calPct+'%';document.getElementById('proteinBar').style.width=proPct+'%';document.getElementById('calLeft').textContent=Math.max(0,p.calGoal-s.cal)+' kcal remaining';document.getElementById('proteinLeft').textContent=Math.max(0,p.proteinGoal-s.protein).toFixed(0)+' g remaining';
+document.getElementById('waterNow').textContent=state.water[today()]||0;document.getElementById('workoutDone').textContent=wk.filter(Boolean).length;document.getElementById('workBar').style.width=(wk.filter(Boolean).length/Math.max(1,pd[2].length)*100)+'%';document.getElementById('todayPlan').textContent=pd[1];document.getElementById('dayPill').textContent='DAY '+days+' / 90';document.getElementById('daysDone').textContent=state.completedDays.length+' / 90 days';
+document.getElementById('dietCal').textContent=Math.round(s.cal);document.getElementById('dietProtein').textContent=Math.round(s.protein);document.getElementById('progressDays').textContent=state.completedDays.length+' / 90';document.getElementById('challengeBar').style.width=(state.completedDays.length/90*100)+'%';
+document.getElementById('workTitle').textContent=pd[0]+' · '+pd[1];document.getElementById('workList').innerHTML=pd[2].map((x,i)=>`<div class="item ${(wk[i]?'done':'')}"><input type="checkbox" ${wk[i]?'checked':''} onchange="toggleWorkout(${i})"><div class="desc"><strong>${x}</strong></div></div>`).join('');
+document.getElementById('weeklyPlan').innerHTML=schedule.map(x=>`<div class="item"><div class="desc"><strong>${x[0]}</strong><span class="muted small">${x[1]}</span></div></div>`).join('');
+document.getElementById('foodLog').innerHTML=dayData().length?dayData().map(x=>`<div class="item"><div class="desc"><strong>${escapeHtml(x.name)}</strong><span class="muted small">${x.meal} · ${x.cal} kcal · ${x.protein} g protein</span></div><button class="btn secondary smallbtn" onclick="removeFood(${x.id})">Remove</button></div>`).join(''):'<div class="empty">No food logged yet. Add your first meal above.</div>';
+document.getElementById('weightHistory').innerHTML=state.weights.slice().reverse().map(x=>`<div class="item"><div class="desc"><strong>${x.weight.toFixed(1)} kg</strong><span class="muted small">${x.date}</span></div></div>`).join('');
+document.getElementById('startWeight').value=p.start;document.getElementById('targetWeight').value=p.target;document.getElementById('calGoal').value=p.calGoal;document.getElementById('proteinGoal').value=p.proteinGoal;
+document.getElementById('dayGrid').innerHTML=Array.from({length:14},(_,i)=>{let date=new Date(start);date.setDate(date.getDate()+i);let iso=date.toISOString().slice(0,10);return `<div class="day ${state.completedDays.includes(iso)?'done':''}">${i+1}<br>${state.completedDays.includes(iso)?'✓':'·'}</div>`}).join('');
+drawChart();
+}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function drawChart(){let c=document.getElementById('weightChart');if(!c)return;let ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#29352b';ctx.lineWidth=1;for(let i=1;i<5;i++){let y=i*h/5;ctx.beginPath();ctx.moveTo(35,y);ctx.lineTo(w-12,y);ctx.stroke()}let a=state.weights;if(!a.length)return;let vals=a.map(x=>x.weight),min=Math.min(...vals, state.profile.target)-1,max=Math.max(...vals,state.profile.start)+1;ctx.strokeStyle='#a5ff36';ctx.lineWidth=3;ctx.beginPath();a.forEach((x,i)=>{let px=35+(a.length===1?0:i/(a.length-1)*(w-55)),py=h-20-(x.weight-min)/(max-min)*(h-45);if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py)});ctx.stroke();a.forEach((x,i)=>{let px=35+(a.length===1?0:i/(a.length-1)*(w-55)),py=h-20-(x.weight-min)/(max-min)*(h-45);ctx.fillStyle='#a5ff36';ctx.beginPath();ctx.arc(px,py,5,0,Math.PI*2);ctx.fill()});ctx.fillStyle='#9aa79c';ctx.font='12px sans-serif';ctx.fillText(max.toFixed(1)+' kg',4,15);ctx.fillText(min.toFixed(1)+' kg',4,h-5)}
+document.getElementById('weightDate').value=today();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>
